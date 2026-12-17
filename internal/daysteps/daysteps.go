@@ -31,14 +31,14 @@ func (ds *DaySteps) Parse(datastring string) (err error) {
 	}
 	stepsCount, err := strconv.Atoi(dataSlice[0])
 	if err != nil {
-		return errorConvToInt
+		return fmt.Errorf("%v: %w", errorConvToInt, err)
 	}
 	if stepsCount <= 0 {
 		return fmt.Errorf("Некорректный параметр steps")
 	}
 	t, err := time.ParseDuration(dataSlice[1])
 	if err != nil {
-		return errorConvtoTime
+		return fmt.Errorf("%v: %w", errorConvtoTime, err)
 	}
 	if t <= 0 {
 		return fmt.Errorf("Некорректный параметр time")

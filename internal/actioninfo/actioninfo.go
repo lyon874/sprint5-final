@@ -23,10 +23,10 @@ func Info(dataset []string, dp DataParser) {
 			log.Println(err)
 			continue
 		}
+		resultString, err := dp.ActionInfo()
+		if err != nil {
+			log.Println(err)
+		}
+		fmt.Println(resultString)
 	}
-	resultString, err := dp.ActionInfo()
-	if err != nil {
-		log.Println(err)
-	}
-	fmt.Println(resultString)
 }
